@@ -33,3 +33,7 @@ yarn-error.log
 PROJECT_PLAN.md
 spec*
 
+
+# Dolt database files (added by bd init)
+.dolt/
+*.db
