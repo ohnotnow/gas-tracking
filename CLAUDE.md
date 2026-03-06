@@ -1,142 +1,4 @@
 <laravel-boost-guidelines>
-=== .ai/beads rules ===
-
-# Beads (`bd`) - Issue Tracker Quick Reference
-
-Beads is a lightweight CLI issue tracker with first-class dependency support. Use it instead of TodoWrite for tracking work across sessions.
-
-## Essential Commands
-
-### View Issues
-
-```bash
-bd status              # Overview: counts by status
-
-bd list                # List open issues (default limit 50)
-
-bd list --all          # Include closed issues
-
-bd list -l "label"     # Filter by label
-
-bd list --parent ID    # Show children of an epic
-
-bd ready               # Show issues with no blockers (ready to work on)
-
-bd show <id>           # Full details of an issue
-
-bd graph <id>          # Visual dependency graph
-
-```
-
-### Create Issues
-
-```bash
-bd create "Title" -d "Description"                    # Basic task
-
-bd create "Title" --type=feature -d "Description"     # Feature
-
-bd create "Title" --type=bug -d "Description"         # Bug
-
-bd create "Title" --type=epic -d "Description"        # Epic (group of issues)
-
-bd create "Title" --parent=<epic-id>                  # Child of an epic
-
-bd create "Title" -l "label1,label2"                  # With labels
-
-bd create "Title" -p P1                               # With priority (P0-P4, P0=highest)
-
-```
-
-### Update Issues
-
-```bash
-bd update <id> -s in_progress     # Start working
-
-bd update <id> -s open            # Back to open
-
-bd update <id> --title "New"      # Change title
-
-bd update <id> -d "New desc"      # Change description
-
-bd update <id> --add-label "foo"  # Add label
-
-bd update <id> -p P1              # Change priority
-
-bd update <id> --claim            # Claim issue (assigns to you + in_progress)
-
-```
-
-### Close Issues
-
-```bash
-bd close <id>                     # Close an issue
-
-bd close <id> -r "Reason"         # Close with reason
-
-bd close <id> --suggest-next      # Close and show newly unblocked issues
-
-bd reopen <id>                    # Reopen a closed issue
-
-```
-
-### Dependencies
-
-```bash
-bd dep <blocker-id> --blocks <blocked-id>   # A blocks B
-
-bd dep add <blocked-id> <blocker-id>        # Same as above
-
-bd dep list <id>                            # Show dependencies
-
-bd dep remove <blocked-id> <blocker-id>     # Remove dependency
-
-bd dep tree <id>                            # Show dependency tree
-
-```
-
-## Issue Types
-
-- `task` (default) - General work item
-- `feature` - New functionality
-- `bug` - Something broken
-- `epic` - Container for related issues
-- `chore` - Maintenance work
-
-## Priorities
-
-- `P0` - Critical/urgent
-- `P1` - High priority
-- `P2` - Normal (default)
-- `P3` - Low priority
-- `P4` - Nice to have
-
-## Workflow Pattern
-
-1. **Starting a session**: Run `bd ready` to see what's unblocked
-2. **Pick work**: `bd update <id> --claim` to claim an issue
-3. **Check details**: `bd show <id>` for full context
-4. **Work**: Try to complete the task
-5. **User QA Test**: Stop and ask the user for to test/check the work
-6. **Complete work**: `bd close <id> --suggest-next` to close and see what's newly unblocked
-7. **End of session**: `bd status` to see overall state
-
-## Hierarchical IDs
-
-When creating children of an epic, bd auto-generates hierarchical IDs:
-- Epic: `wcap-qj4`
-- Children: `wcap-qj4.1`, `wcap-qj4.2`, etc.
-
-## Tips
-
-- Use `bd list --long` for detailed multi-line output
-- Use `bd search "keyword"` to search issue text
-- Labels are useful for categorisation: `nice-to-have`, `blocked-external`, etc.
-- The `--suggest-next` flag on close helps maintain flow
-
-## Finally
-
-**NEVER** close an issue without checking the user is happy with the work. This is a critical part of the workflow.
-
 === .ai/team-conventions rules ===
 
 ## Developer Team Guidelines
@@ -281,7 +143,7 @@ The user us always happy to help you out.  They know the whole context of the ap
 
 Most of our applications have been running in production for a long time, so there are all sorts of edge cases, features that were added, then removed, the re-added with a tweak, etc.  Legacy code is a minefield - so lean on the user.
 
-If you are having a problem with a test passing - don't just keep adding code or 'hide' the problem with try/catch etc.  Ask the user for help.  They will 100x prefer to be asked a question and involved in the decision than have lots of new, weird code to debug that might be hiding critical issues.
+If you are having a problem with a test passing - don't just keep adding code or 'hide' the problem with try/catch etc.  Ask the user for help or call on the 'test-debug' agent to give you a fresh pair of eyes on the problem.
 
 Also - sometimes just adding a call to `dump()` or `dd()` can help you understand what is going on.  It's a quick way to see what is happening in your code.  In fact Taylor Otwell and Adam Wathan refer to this as 'dump driven development' as it's the way they debug their applications.
 
@@ -293,7 +155,7 @@ Simplicity and readability of the code.  If you read the code and you can't imag
 
 We use lando for local development - but we also have functional local development environments.  You can run laravel/artisan commands directly without using lando.  
 
-Do not try and run any commands or tools that interact with the database.  Either lando or artisan or boost.  The user will run migrations for you if you ask.  
+Do not try and run any commands or tools that directly interact with the database as it is hosted inside docker/lando and will fail unless the user has specified otherwise.
 
 Note: The local test environment uses an in-memory database via the RefreshDatabase trait.  So there is no need to run migrations or seeders in the test environment.
 
@@ -303,7 +165,7 @@ Quite often you will see the developers or stakeholder names in the git commits,
 
 ### Who we optimise the UX for
 
-Our users are primarily academics, students and teaching administrators.  They are all busy with their work, research and studies.  We optimise out user interfaces to be _quick_.  We don't want to 'engage' our users or to optimise for the time they spend on the app.  We want to let them get in, do the thing, get out as soon and as cleanly as possible.
+Our users are primarily academics, students and teaching administrators.  They are all busy with their work, research and studies.  We optimise our user interfaces to be _quick_.  We don't want to 'engage' our users or to optimise for the time they spend on the app.  We want to let them get in, do the thing, get out as soon and as cleanly as possible.
 
 We do not want a Professor who is researching a cure for cancer to spend five minutes clicking through a bunch of forms, options, menus, etc.  A big button that says "Achieve my task" is what we're always aiming towards.
 
