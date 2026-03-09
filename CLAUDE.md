@@ -3,7 +3,7 @@
 
 ## Developer Team Guidelines
 
-The developer team is very small - just four people.  So we have developed some guidelines to help us work together.
+The developer team is very small - just three people.  So we have developed some guidelines to help us work together.
 
 ### Code Style
 
