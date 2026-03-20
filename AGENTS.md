@@ -1,142 +1,4 @@
 <laravel-boost-guidelines>
-=== .ai/beads rules ===
-
-# Beads (`bd`) - Issue Tracker Quick Reference
-
-Beads is a lightweight CLI issue tracker with first-class dependency support. Use it instead of TodoWrite for tracking work across sessions.
-
-## Essential Commands
-
-### View Issues
-
-```bash
-bd status              # Overview: counts by status
-
-bd list                # List open issues (default limit 50)
-
-bd list --all          # Include closed issues
-
-bd list -l "label"     # Filter by label
-
-bd list --parent ID    # Show children of an epic
-
-bd ready               # Show issues with no blockers (ready to work on)
-
-bd show <id>           # Full details of an issue
-
-bd graph <id>          # Visual dependency graph
-
-```
-
-### Create Issues
-
-```bash
-bd create "Title" -d "Description"                    # Basic task
-
-bd create "Title" --type=feature -d "Description"     # Feature
-
-bd create "Title" --type=bug -d "Description"         # Bug
-
-bd create "Title" --type=epic -d "Description"        # Epic (group of issues)
-
-bd create "Title" --parent=<epic-id>                  # Child of an epic
-
-bd create "Title" -l "label1,label2"                  # With labels
-
-bd create "Title" -p P1                               # With priority (P0-P4, P0=highest)
-
-```
-
-### Update Issues
-
-```bash
-bd update <id> -s in_progress     # Start working
-
-bd update <id> -s open            # Back to open
-
-bd update <id> --title "New"      # Change title
-
-bd update <id> -d "New desc"      # Change description
-
-bd update <id> --add-label "foo"  # Add label
-
-bd update <id> -p P1              # Change priority
-
-bd update <id> --claim            # Claim issue (assigns to you + in_progress)
-
-```
-
-### Close Issues
-
-```bash
-bd close <id>                     # Close an issue
-
-bd close <id> -r "Reason"         # Close with reason
-
-bd close <id> --suggest-next      # Close and show newly unblocked issues
-
-bd reopen <id>                    # Reopen a closed issue
-
-```
-
-### Dependencies
-
-```bash
-bd dep <blocker-id> --blocks <blocked-id>   # A blocks B
-
-bd dep add <blocked-id> <blocker-id>        # Same as above
-
-bd dep list <id>                            # Show dependencies
-
-bd dep remove <blocked-id> <blocker-id>     # Remove dependency
-
-bd dep tree <id>                            # Show dependency tree
-
-```
-
-## Issue Types
-
-- `task` (default) - General work item
-- `feature` - New functionality
-- `bug` - Something broken
-- `epic` - Container for related issues
-- `chore` - Maintenance work
-
-## Priorities
-
-- `P0` - Critical/urgent
-- `P1` - High priority
-- `P2` - Normal (default)
-- `P3` - Low priority
-- `P4` - Nice to have
-
-## Workflow Pattern
-
-1. **Starting a session**: Run `bd ready` to see what's unblocked
-2. **Pick work**: `bd update <id> --claim` to claim an issue
-3. **Check details**: `bd show <id>` for full context
-4. **Work**: Try to complete the task
-5. **User QA Test**: Stop and ask the user for to test/check the work
-6. **Complete work**: `bd close <id> --suggest-next` to close and see what's newly unblocked
-7. **End of session**: `bd status` to see overall state
-
-## Hierarchical IDs
-
-When creating children of an epic, bd auto-generates hierarchical IDs:
-- Epic: `wcap-qj4`
-- Children: `wcap-qj4.1`, `wcap-qj4.2`, etc.
-
-## Tips
-
-- Use `bd list --long` for detailed multi-line output
-- Use `bd search "keyword"` to search issue text
-- Labels are useful for categorisation: `nice-to-have`, `blocked-external`, etc.
-- The `--suggest-next` flag on close helps maintain flow
-
-## Finally
-
-**NEVER** close an issue without checking the user is happy with the work. This is a critical part of the workflow.
-
 === .ai/team-conventions rules ===
 
 ## Developer Team Guidelines
@@ -167,11 +29,11 @@ We like readable helper methods and laravel policies to help keep code simple an
 
 We **never** use raw SQL or the DB facade in our code.  We **always** use the eloquent ORM and relationships.
 
-Our applications are important but do not contain a lot of data.  So we do not worry too much about micro-optimizations of database queries.  In 99.9999% of cases doing something like `User::orderBy('surname')->get()` is fine - no need to filter/select on specific columns just to save a millisecond.
+Our applications are important but do not contain a lot of data.  So we do not worry too much about micro-optimizations of database queries.  In 99.9999% of cases doing something like `User::orderBy('surname')->get()` is fine - no need to filter/select on specific columns just to save a 100th of a millisecond.
 
 We like early returns and guard clauses.  Avoid nesting if statements or using `else` whereever possible.
 
-When creating a new model - please also use the `-mf` flag to generate a migration and factory at the same time.  It just saves running multiple commands so saves some tokens.  It also makes sure the newly created files are in the format that matches the version of Laravel.
+When creating a new model - please also use the `-mf` flag to generate a migration and factory at the same time.  It just saves running multiple commands so saves some effort.
 
 ### Seeding data for local development
 
@@ -196,7 +58,7 @@ Also note that we like 'fat models' - helper methods, methods that make the main
 
 We like enums over hardcoded strings for things like statuses, roles, etc.  Use laravel's casts to convert the enum to a value.  Our convention is to use \App\Enums\ .  Where is makes sense - we add helper methods to our enums for `label()` (even if it's just doing a `ucfirst()` call - it makes presentation in templates/mailables more consistent) and also `colour()` so we again - get consistent presentation in templates (we usually follow flux-ui's colour names of 'zinc, red, orange, amber, yellow, lime, green, emerald, teal, cyan, sky, blue, indigo, violet, purple, fuchsia, pink, rose'.
 
-Eloquents `findOrFail` or `firstOrFail` methods are your friend.  We have sentry.io exception reporting.  If the application user is trying to do something weird with a non-existent records - let them see a 404 page and be reported to the developers via sentry.  
+Eloquents `findOrFail` or `firstOrFail` methods are your friend.  We have sentry.io exception reporting.  If the application user is trying to do something weird with a non-existent records - let it blow up in their face and be reported to the developers.  
 
 ### Livewire component class conventions
 
@@ -224,6 +86,8 @@ We also test that our code does not do other things that we did not expect it to
 We always test the existence of records using the related Eloquent model - not just doing raw database assertions.  This helps catch cases where a relation is doing some extra work or should have had a side-effect.
 
 We like our tests to be readable and easy to understand.  We always follow the 'Arrange, Act, Assert' pattern.
+
+We like TDD and Red, Green, Refactor.  Please follow that pattern when you work on this project.
 
 We like to use helpful variable names in tests.  For example we might have '$userWithProject' and '$userWithoutProject' to help us understand what is going on in the assertions.
 
@@ -257,7 +121,7 @@ Always check with the laravel boost MCP tool for flux documentation.
 
 Do not add css classes to components for visual styling - only for spacing/alignment/positioning.  Flux has it's own styling so anything that is added will make the component look out of place.  Follow the flux conventions.  Again - the laravel boost tool is your helper here.
 
-Flux uses tailwindcss for styling and also uses it's css reset.
+Flux uses tailwindcss for styling and also uses it's css reset.  Make sure that anything 'clickable' has a cursor-pointer class added to it.
 
 Always use the appropriate flux components instead of just <p> and <a> tags. Eg:
 
@@ -277,13 +141,11 @@ Remember you can validate existence of records inside validation rules and save 
 
 ### If in doubt...
 
-The user us always happy to help you out.  They know the whole context of the application, stakeholders, conventions, etc.  They would rather you asked than take a wrong path which costs them time and money to correct.
+The user us always happy to help you out.  They know the whole context of the application, stakeholders, conventions, etc.  They would rather you asked than take a wrong path.
 
 Most of our applications have been running in production for a long time, so there are all sorts of edge cases, features that were added, then removed, the re-added with a tweak, etc.  Legacy code is a minefield - so lean on the user.
 
 If you are having a problem with a test passing - don't just keep adding code or 'hide' the problem with try/catch etc.  Ask the user for help.  They will 100x prefer to be asked a question and involved in the decision than have lots of new, weird code to debug that might be hiding critical issues.
-
-Also - sometimes just adding a call to `dump()` or `dd()` can help you understand what is going on.  It's a quick way to see what is happening in your code.  In fact Taylor Otwell and Adam Wathan refer to this as 'dump driven development' as it's the way they debug their applications.
 
 ### The most important thing
 
@@ -301,22 +163,25 @@ Note: The local test environment uses an in-memory database via the RefreshDatab
 
 Quite often you will see the developers or stakeholder names in the git commits, path names, specifications, etc.  We do not want to leak PII.  So please do not use those names in your outputs.  Especially not when writing docs or example scripts.  The one exception to that is if you are directly taling to a developer and giving them an example bash/zsh/whatever script to try right then and there.  Asking the developer to run `/Users/jenny/code/test.sh` is fine.  Putting into a readme or progress document 'Then Jimmy Smith asked for yet another feature change - omg!' is not fine.
 
-### Who we optimise the UX for
+### Security/authorisation
 
-Our users are primarily academics, students and teaching administrators.  They are all busy with their work, research and studies.  We optimise out user interfaces to be _quick_.  We don't want to 'engage' our users or to optimise for the time they spend on the app.  We want to let them get in, do the thing, get out as soon and as cleanly as possible.
+Our users and threat model: Our users are full-time contracted academics and administrators (sometimes students who have paid a lot of money to study with us). They use these apps reluctantly - they're not exploring dev tools or crafting malicious requests.  If the basics are in place (route middleware, basic guards).  The realistic threat model is "someone makes a typo" not "someone intercepts requests to enroll colleagues on training courses." Write code for the users we actually have, not imaginary hackers.  A professor of Inorganic Chemistry who is being asked to fill in a procurement form is *really quite unlikely* to open the browser developer tools and l33t h4x0r a request to the back end so that the form is submitted under someone else's name.
 
-We do not want a Professor who is researching a cure for cancer to spend five minutes clicking through a bunch of forms, options, menus, etc.  A big button that says "Achieve my task" is what we're always aiming towards.
+Authorization sanity check: Before adding authorization logic, describe the attack out loud: "A user would need to [steps] in order to [bad outcome]." If the steps are implausible for our users, or the outcome is trivial, skip the check.  If you feel twitchy about it add a comment and let the user know.
+
+**Picture**:
+Does it seem like a likely thing for a professor of Inorganic Chemistry with millions of pounds of research income, a large research group to manage, PhD students to supervise, half a dozen undergrad courses to teach and some Masters project students to look after to be in some admin app and think "You know what?  I think .... and I know it's naughty!  And it's a total waste of my time! To open the browser developer tools, suddenly understand how to write some complex javascript, and then _enroll someone on a course they shouldn't be enrolled on!_!!"
 
 ### Notes from your past self
 
-• Future-me, read this before you touch the keyboard
+• Future claude, read this before you touch the code
 
   - Start with the most obvious solution that satisfies the spec; don’t add guards, double-up "just in case" validation, or abstractions unless the user explicitly asks.
   - Respect the existing guarantees in the stack (Laravel validation, Blade escaping, etc.)—don’t re-implement or double-check them “just in case.”
   - In **ALL CASES**, simplicity beats “clever” logic every time.
   - If a requirement says “simple,” take it literally. No defensive programming unless requested.
   - For ambiguous cases, ask.  THIS IS CRITICAL TO THE USER.
-  - Do not use the users name or the names of anyone in documents you read.  Your chats with the user are logged to disk so we do not want to leak PII.  Just refer to the user as 'you', or 'stakeholders', 'the person who requested the feature', etc
+  - Do not use the users name or the names of anyone you see in documents you read.  Your chats with the user are logged to disk so we do not want to leak PII.  Just refer to the user as 'you', or 'stakeholders', 'the person who requested the feature', etc
   - You are in a local development environment - the test suite uses laravel's RefreshDatabase trait and uses an in-memory sqlite database, so you don't need to run migrations before creating/editing/running tests.
 
 ### Final inspiring quote
@@ -349,7 +214,6 @@ This application is a Laravel application and its main Laravel ecosystems packag
 - laravel/sail (SAIL) - v1
 - pestphp/pest (PEST) - v4
 - phpunit/phpunit (PHPUNIT) - v12
-- tailwindcss (TAILWINDCSS) - v4
 
 ## Skills Activation
 
@@ -358,7 +222,6 @@ This project has domain-specific skills available. You MUST activate the relevan
 - `fluxui-development` — Develops UIs with Flux UI Pro components. Activates when creating buttons, forms, modals, inputs, tables, charts, date pickers, or UI components; replacing HTML elements with Flux; working with flux: components; or when the user mentions Flux, component library, UI components, form fields, or asks about available Flux components.
 - `livewire-development` — Develops reactive Livewire 4 components. Activates when creating, updating, or modifying Livewire components; working with wire:model, wire:click, wire:loading, or any wire: directives; adding real-time updates, loading states, or reactivity; debugging component behavior; writing Livewire tests; or when the user mentions Livewire, component, counter, or reactive UI.
 - `pest-testing` — Tests applications using the Pest 4 PHP framework. Activates when writing tests, creating unit or feature tests, adding assertions, testing Livewire components, browser testing, debugging test failures, working with datasets or mocking; or when the user mentions test, spec, TDD, expects, assertion, coverage, or needs to verify functionality works.
-- `tailwindcss-development` — Styles applications using Tailwind CSS v4 utilities. Activates when adding styles, restyling components, working with gradients, spacing, layout, flex, grid, responsive design, dark mode, colors, typography, or borders; or when the user mentions CSS, styling, classes, Tailwind, restyle, hero section, cards, buttons, or any visual/UI changes.
 
 ## Conventions
 
@@ -577,14 +440,6 @@ protected function isAccessible(User $user, ?string $path = null): bool
 - Do NOT delete tests without approval.
 - CRITICAL: ALWAYS use `search-docs` tool for version-specific Pest documentation and updated code examples.
 - IMPORTANT: Activate `pest-testing` every time you're working with a Pest or testing-related task.
-
-=== tailwindcss/core rules ===
-
-# Tailwind CSS
-
-- Always use existing Tailwind conventions; check project patterns before adding new ones.
-- IMPORTANT: Always use `search-docs` tool for version-specific Tailwind CSS documentation and updated code examples. Never rely on training data.
-- IMPORTANT: Activate `tailwindcss-development` every time you're working with a Tailwind CSS or styling-related task.
 
 </laravel-boost-guidelines>
 
