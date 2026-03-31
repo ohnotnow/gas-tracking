@@ -39,3 +39,4 @@ spec*
 .beads*
 *.db
 storage/debugbar*
+.cloud/

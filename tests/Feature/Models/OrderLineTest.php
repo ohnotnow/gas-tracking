@@ -70,3 +70,16 @@ it('marks an order line as returned and updates the tag status', function () {
     expect($line->fresh()->returned_at)->not->toBeNull();
     expect($tag->fresh()->status)->toBe(\App\Enums\TagStatus::Available);
 });
+
+it('disposes a cylinder by setting returned_at and retiring the tag', function () {
+    $tag = CylinderTag::factory()->create(['status' => \App\Enums\TagStatus::InUse]);
+    $line = OrderLine::factory()->create([
+        'cylinder_tag_id' => $tag->id,
+        'returned_at' => null,
+    ]);
+
+    $line->markAsDisposed();
+
+    expect($line->fresh()->returned_at)->not->toBeNull();
+    expect($tag->fresh()->status)->toBe(\App\Enums\TagStatus::Retired);
+});

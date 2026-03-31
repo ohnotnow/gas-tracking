@@ -61,7 +61,10 @@
                     </flux:table.cell>
                     @can('create', App\Models\Order::class)
                         <flux:table.cell>
-                            <flux:button size="sm" wire:click="returnLine({{ $line->id }})" wire:confirm="Return this cylinder?">Return</flux:button>
+                            <div class="flex gap-2">
+                                <flux:button size="sm" wire:click="returnLine({{ $line->id }})" wire:confirm="Return this cylinder?">Return</flux:button>
+                                <flux:button size="sm" variant="ghost" wire:click="disposeLine({{ $line->id }})" wire:confirm="Dispose of this cylinder? The tag will be retired.">Dispose</flux:button>
+                            </div>
                         </flux:table.cell>
                     @endcan
                 </flux:table.row>

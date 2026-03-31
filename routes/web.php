@@ -17,4 +17,16 @@ Route::middleware('auth')->group(function () {
     Route::get('/orders/create', \App\Livewire\Orders\Create::class)->name('orders.create');
     Route::get('/orders/{order}', \App\Livewire\Orders\Show::class)->name('orders.show');
     Route::get('/returns', \App\Livewire\Returns\Index::class)->name('returns.index');
+    Route::get('/reports', \App\Livewire\Reports\Index::class)->name('reports.index');
+    Route::get('/reports/recharge-summary', \App\Livewire\Reports\RechargeSummary::class)->name('reports.recharge-summary');
+    Route::get('/reports/recharge-detail', \App\Livewire\Reports\RechargeDetail::class)->name('reports.recharge-detail');
+    Route::get('/reports/rental-outstanding', \App\Livewire\Reports\CylinderRentalOutstanding::class)->name('reports.rental-outstanding');
+    Route::get('/reports/rental-returned', \App\Livewire\Reports\CylinderRentalReturned::class)->name('reports.rental-returned');
+    Route::get('/reports/budget-orders', \App\Livewire\Reports\BudgetOrders::class)->name('reports.budget-orders');
+    Route::get('/reports/budget-gas-orders', \App\Livewire\Reports\BudgetGasOrders::class)->name('reports.budget-gas-orders');
+    Route::get('/reports/budget-rental', \App\Livewire\Reports\BudgetRental::class)->name('reports.budget-rental');
+    Route::get('/purchases', \App\Livewire\Purchases\Index::class)->name('purchases.index');
+    Route::get('/purchases/create', \App\Livewire\Purchases\Create::class)->name('purchases.create');
+    Route::get('/purchases/{purchase}', \App\Livewire\Purchases\Show::class)->name('purchases.show');
+    Route::get('/stock', \App\Livewire\Stock\Index::class)->name('stock.index');
 });

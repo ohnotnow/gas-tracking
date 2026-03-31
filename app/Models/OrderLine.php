@@ -60,4 +60,13 @@ class OrderLine extends Model
             $this->cylinderTag->update(['status' => \App\Enums\TagStatus::Available]);
         }
     }
+
+    public function markAsDisposed(): void
+    {
+        $this->update(['returned_at' => now()]);
+
+        if ($this->cylinder_tag_id) {
+            $this->cylinderTag->update(['status' => \App\Enums\TagStatus::Retired]);
+        }
+    }
 }

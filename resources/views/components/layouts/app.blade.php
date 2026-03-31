@@ -26,6 +26,9 @@
                     <flux:sidebar.item icon="home" href="/" wire:navigate>Home</flux:sidebar.item>
                     <flux:sidebar.item icon="clipboard-document-list" :href="route('orders.index')" wire:navigate>Orders</flux:sidebar.item>
                     <flux:sidebar.item icon="arrow-uturn-left" :href="route('returns.index')" wire:navigate>Returns</flux:sidebar.item>
+                    <flux:sidebar.item icon="chart-bar" :href="route('reports.index')" wire:navigate>Reports</flux:sidebar.item>
+                    <flux:sidebar.item icon="archive-box" :href="route('purchases.index')" wire:navigate>Purchases</flux:sidebar.item>
+                    <flux:sidebar.item icon="chart-bar-square" :href="route('stock.index')" wire:navigate>Stock</flux:sidebar.item>
                     <flux:separator class="my-2" />
                     <flux:sidebar.item icon="users" :href="route('customers.index')" wire:navigate>Customers</flux:sidebar.item>
                     <flux:sidebar.item icon="banknotes" :href="route('budgets.index')" wire:navigate>Budgets</flux:sidebar.item>

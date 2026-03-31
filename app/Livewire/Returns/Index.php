@@ -57,4 +57,11 @@ class Index extends Component
 
         $this->selected = [];
     }
+
+    public function disposeLine(OrderLine $line): void
+    {
+        $this->authorize('update', $line->order);
+
+        $line->markAsDisposed();
+    }
 }
